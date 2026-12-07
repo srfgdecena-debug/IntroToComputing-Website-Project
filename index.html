@@ -1,31 +1,54 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Responsive implementation (MDN: Viewport meta tag) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rod Decena| U I/UX Designer</title>
+
+    <title>Rod Decena | UI/UX Designer</title>
+    <meta name="description" content="Portfolio of Rod Decena, a UI/UX designer creating clean, user-focused websites and apps.">
+    <meta name="author" content="Rod Decena">
+    <meta name="theme-color" content="#111111">
+
+    <!-- Preconnect speeds up loading of Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- External JavaScript (deferred so it runs after the HTML is parsed) -->
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <main class="container">
+    <!-- Lets keyboard users jump past the navigation -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <div class="container">
 
         <!-- Navigation -->
         <header class="navbar">
-            <a href="#" class="">MY WEBSITE</a>
+            <a href="#home" class="logo">MY WEBSITE</a>
 
-            <nav>
+            <button class="menu-toggle" type="button"
+                    aria-expanded="false" aria-controls="primary-nav"
+                    aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <nav id="primary-nav" aria-label="Primary">
                 <ul class="nav-links">
-                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#home" class="active">Home</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#about">About me</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#videos">Videos</a></li>
                     <li><a href="#contact">Contact me</a></li>
                 </ul>
             </nav>
@@ -33,66 +56,290 @@
             <a href="#contact" class="nav-btn">Hire Me</a>
         </header>
 
-        <!-- Hero Section -->
-        <section class="hero">
+        <main id="main">
 
-            <!-- Left Content -->
-            <div class="hero-content">
+            <!-- Hero Section -->
+            <section class="hero" id="home" aria-labelledby="hero-title">
 
-                <p class="intro">Hi I am</p>
+                <!-- Left Content -->
+                <div class="hero-content">
+                    <p class="intro">Hi I am</p>
+                    <h2>Rod Decena</h2>
+                    <h1 id="hero-title">UI/UX Designer</h1>
 
-                <h2>Rod Decena</h2>
-
-                <h1>UI/UX Designer</h1>
-
-                <!-- Social Media -->
-                <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="#"><i class="fa-brands fa-dribbble"></i></a>
-                    <a href="#"><i class="fa-brands fa-behance"></i></a>
-                </div>
-
-                <!-- Buttons -->
-                <div class="hero-buttons">
-                    <a href="#contact" class="primary-btn">Hire Me</a>
-                    <a href="#" class="secondary-btn">Download CV</a>
-                </div>
-
-                <!-- Statistics -->
-                <div class="stats">
-
-                    <div class="stat-item">
-                        <h3>2</h3>
-                        <p>Experiences</p>
+                    <!-- Social Media -->
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Dribbble"><i class="fa-brands fa-dribbble" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Behance"><i class="fa-brands fa-behance" aria-hidden="true"></i></a>
                     </div>
 
-                    <div class="stat-item">
-                        <h3>5</h3>
-                        <p>Project done</p>
+                    <!-- Buttons -->
+                    <div class="hero-buttons">
+                        <a href="#contact" class="primary-btn">Hire Me</a>
+                        <!-- Replace href with your real file, e.g. "Rod-Decena-CV.pdf" -->
+                        <a href="#" class="secondary-btn" download>Download CV</a>
                     </div>
 
-                    <div class="stat-item">
-                        <h3>5</h3>
-                        <p>Clients</p>
+                    <!-- Statistics -->
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>2</h3>
+                            <p>Experiences</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5</h3>
+                            <p>Projects done</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5</h3>
+                            <p>Clients</p>
+                        </div>
                     </div>
-
                 </div>
 
-           </div>
-            <!-- Right Image -->
-            <div class="hero-image">
-                <div class=""></div>
+                <!-- Right Image -->
+                <div class="hero-image">
+                    <div class="circle" aria-hidden="true"></div>
+                    <img src="rodman.jpg" width="956" height="960"
+                         alt="Portrait of Rod Decena holding a basketball">
+                </div>
+            </section>
 
-                <img src= "rodman.jpg"
-                 
-                alt=""> 
-            </div>
+            <!-- Services Section -->
+            <section class="section" id="services" aria-labelledby="services-title">
+                <p class="section-label">What I do</p>
+                <h2 class="section-title" id="services-title">My Services</h2>
+
+                <div class="card-grid">
+                    <article class="card">
+                        <i class="fa-solid fa-pen-ruler card-icon" aria-hidden="true"></i>
+                        <h3>UI Design</h3>
+                        <p>Clean, modern interfaces with consistent colour, type and spacing.</p>
+                    </article>
+
+                    <article class="card">
+                        <i class="fa-solid fa-magnifying-glass card-icon" aria-hidden="true"></i>
+                        <h3>UX Research</h3>
+                        <p>Understanding users through interviews, surveys and usability testing.</p>
+                    </article>
+
+                    <article class="card">
+                        <i class="fa-solid fa-object-group card-icon" aria-hidden="true"></i>
+                        <h3>Wireframes &amp; Prototypes</h3>
+                        <p>Low and high fidelity prototypes to test ideas before development.</p>
+                    </article>
+
+                    <article class="card">
+                        <i class="fa-solid fa-layer-group card-icon" aria-hidden="true"></i>
+                        <h3>Design Systems</h3>
+                        <p>Reusable components and guidelines that keep products consistent.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="section" id="about" aria-labelledby="about-title">
+                <p class="section-label">Get to know me</p>
+                <h2 class="section-title" id="about-title">About Me</h2>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <!-- Edit this text so it tells your own story -->
+                        <p>
+                            I'm Rod, a UI/UX designer who enjoys turning complicated problems into
+                            simple, friendly experiences. I care about how things look, but even more
+                            about how they work for real people.
+                        </p>
+                        <p>
+                            My process starts with listening, then moves through sketching,
+                            prototyping and testing, so every design decision has a reason behind it.
+                        </p>
+
+                        <ul class="info-list">
+                            <li><strong>Role:</strong> UI/UX Designer</li>
+                            <li><strong>Experience:</strong> 2 roles</li>
+                            <li><strong>Location:</strong> Philippines</li>
+                            <li><strong>Availability:</strong> Open for projects</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-skills">
+                        <h3>Tools &amp; Skills</h3>
+                        <!-- Edit this list to match the tools you actually use -->
+                        <ul class="skill-list">
+                            <li>Figma</li>
+                            <li>Wireframing</li>
+                            <li>Prototyping</li>
+                            <li>User Research</li>
+                            <li>Responsive Design</li>
+                            <li>HTML &amp; CSS</li>
+                            <li>Design Systems</li>
+                            <li>Usability Testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Section -->
+            <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+                <p class="section-label">My work</p>
+                <h2 class="section-title" id="portfolio-title">Portfolio</h2>
+
+                <!-- Filter buttons -->
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+                    <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                </div>
+
+                <!--
+                    Placeholder projects. To use a real screenshot, replace the
+                    .project-thumb div with:
+                    <img class="project-thumb" src="project1.jpg" alt="Describe the project" loading="lazy">
+                -->
+                <div class="project-grid">
+                    <article class="project" data-category="web">
+                        <div class="project-thumb thumb-1"><i class="fa-solid fa-desktop" aria-hidden="true"></i></div>
+                        <div class="project-info">
+                            <h3>Project One</h3>
+                            <p>Web &middot; Landing page redesign</p>
+                            <a href="#" class="project-link">View case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="mobile">
+                        <div class="project-thumb thumb-2"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
+                        <div class="project-info">
+                            <h3>Project Two</h3>
+                            <p>Mobile &middot; App interface</p>
+                            <a href="#" class="project-link">View case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project-thumb thumb-3"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+                        <div class="project-info">
+                            <h3>Project Three</h3>
+                            <p>Web &middot; Dashboard design</p>
+                            <a href="#" class="project-link">View case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="mobile">
+                        <div class="project-thumb thumb-4"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
+                        <div class="project-info">
+                            <h3>Project Four</h3>
+                            <p>Mobile &middot; Shopping experience</p>
+                            <a href="#" class="project-link">View case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="project" data-category="web">
+                        <div class="project-thumb thumb-5"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
+                        <div class="project-info">
+                            <h3>Project Five</h3>
+                            <p>Web &middot; Design system</p>
+                            <a href="#" class="project-link">View case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
 
-        </section>
+            <!-- Video Section: iframe embed and local MP4 -->
+            <section class="section" id="videos" aria-labelledby="videos-title">
+                <p class="section-label">Watch my work</p>
+                <h2 class="section-title" id="videos-title">Video Showcase</h2>
+                <p class="section-intro">Share a featured online video and a locally hosted MP4. Replace the sample video with your own.</p>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <div class="video-frame">
+                            <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4"
+                                title="Embedded video showcase" loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-info">
+                            <h3>Featured Online Video</h3>
+                            <p>Embedded with an iframe. Replace the sample YouTube video ID in the iframe URL with your own.</p>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-frame">
+                            <video controls preload="metadata" playsinline>
+                                <source src="videos/portfolio-demo.mp4" type="video/mp4">
+                                Your browser does not support HTML video.
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <h3>Local MP4 Video</h3>
+                            <p>Put your video at <code>videos/portfolio-demo.mp4</code>, or change the source path.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-    </main>
+            <!-- Contact Section -->
+            <section class="section" id="contact" aria-labelledby="contact-title">
+                <p class="section-label">Let's talk</p>
+                <h2 class="section-title" id="contact-title">Contact Me</h2>
+
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p>Have a project in mind or just want to say hello? Send me a message and I'll get back to you.</p>
+                        <ul>
+                            <!-- Replace with your real details -->
+                            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:your-email@example.com">your-email@example.com</a></li>
+                            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Philippines</li>
+                        </ul>
+                    </div>
+
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-heading">
+                            <h3>Send me a message</h3>
+                            <p>Fill out the form below and I'll be in touch.</p>
+                        </div>
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" required minlength="2">
+                            <span class="error" id="name-error" role="alert"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
+                            <span class="error" id="email-error" role="alert"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="subject">Subject <span class="optional">(optional)</span></label>
+                            <input type="text" id="subject" name="subject" placeholder="What would you like to discuss?">
+                            <span class="error" id="subject-error" role="alert"></span>
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+                            <span class="error" id="message-error" role="alert"></span>
+                        </div>
+
+                        <button type="submit" class="primary-btn">Send Message</button>
+                        <p class="form-status" id="form-status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; <span id="year">2026</span> Rod Decena. All rights reserved.</p>
+            <a href="#home" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </footer>
+
+    </div>
 
 </body>
 </html>
